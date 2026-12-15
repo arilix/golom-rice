@@ -9,8 +9,8 @@
 %  Fungsi lokal ada di bagian bawah file (butuh R2016b+).
 %
 %  Keluaran:  hasil/tabel_hasil_matlab.csv           (Eksperimen A, B, C)
-%             hasil/tabel_20_percobaan_matlab.csv    (Eksperimen E, tiap run)
-%             hasil/tabel_20_percobaan_ringkasan_matlab.csv
+%             hasil/tabel_5_percobaan_matlab.csv    (Eksperimen E, tiap run)
+%             hasil/tabel_5_percobaan_ringkasan_matlab.csv
 %             hasil/gambar_matlab_*.png
 
 clear; clc; close all;
@@ -70,13 +70,13 @@ T = vertcat(rows{:});
 disp(T);
 writetable(T, fullfile(outDir, 'tabel_hasil_matlab.csv'));
 
-%% 7. Eksperimen E: 20 percobaan (citra dari dataset_percobaan/, sama dengan notebook Python)
+%% 7. Eksperimen E: 5 percobaan (citra dari dataset_percobaan/, sama dengan notebook Python)
 CFG_E = { 'none-adaptif','none',ADAPTIVE,0; 'left-k2','left',2,0; 'left-k3','left',3,0; ...
           'left-adaptif','left',ADAPTIVE,0; 'MED-k1','MED',1,0; 'MED-k2','MED',2,0; ...
           'MED-k3','MED',3,0; 'MED-k4','MED',4,0; 'MED-adaptif','MED',ADAPTIVE,0; ...
           'MED-adaptif-d1','MED',ADAPTIVE,1; 'MED-adaptif-d2','MED',ADAPTIVE,2; ...
           'MED-adaptif-d4','MED',ADAPTIVE,4; 'MED-adaptif-d8','MED',ADAPTIVE,8 };
-NT = 20; NC = size(CFG_E, 1);
+NT = 5; NC = size(CFG_E, 1);
 CRm = zeros(NT, numel(names), NC); PSm = nan(NT, numel(names), NC);
 rowsE = {};
 for t = 1:NT
@@ -94,10 +94,10 @@ for t = 1:NT
 end
 TE = vertcat(rowsE{:});
 assert(all(TE.Valid), 'Ada run yang tidak valid');
-writetable(TE, fullfile(outDir, 'tabel_20_percobaan_matlab.csv'));
+writetable(TE, fullfile(outDir, 'tabel_5_percobaan_matlab.csv'));
 fprintf('Eksperimen E: %d run, semua valid\n', height(TE));
 
-% ringkasan rata-rata +- std (n = 20)
+% ringkasan rata-rata +- std (n = 5)
 S = table();
 for ci = 1:numel(names)
     for k = 1:NC
@@ -107,10 +107,10 @@ for ci = 1:numel(names)
               {'Citra','Konfigurasi','CR_mean','CR_std','CR_min','CR_max','PSNR_mean'})]; %#ok<AGROW>
     end
 end
-writetable(S, fullfile(outDir, 'tabel_20_percobaan_ringkasan_matlab.csv'));
+writetable(S, fullfile(outDir, 'tabel_5_percobaan_ringkasan_matlab.csv'));
 
 %% 8. Verifikasi silang dengan hasil Python (ukuran terkompresi harus identik)
-pyFile = fullfile(outDir, 'tabel_20_percobaan_mentah.csv');
+pyFile = fullfile(outDir, 'tabel_5_percobaan_mentah.csv');
 if exist(pyFile, 'file')
     C = readcell(pyFile); hdr = C(1,:);
     cK = find(strcmp(hdr, 'Konfigurasi')); cC = find(strcmp(hdr, 'Citra'));
@@ -135,7 +135,7 @@ for ci = 1:numel(names)
     bar(squeeze(mean(CRm(:,ci,idx), 1))); hold on;
     errorbar(1:9, squeeze(mean(CRm(:,ci,idx), 1)), squeeze(std(CRm(:,ci,idx), 0, 1)), 'k.');
     set(gca, 'XTick', 1:9, 'XTickLabel', CFG_E(idx,1), 'XTickLabelRotation', 60);
-    title(sprintf('CR rata-rata +- std (n=20): %s', names{ci})); ylabel('CR');
+    title(sprintf('CR rata-rata +- std (n=5): %s', names{ci})); ylabel('CR');
 end
 saveas(gcf, fullfile(outDir, 'gambar_matlab_CR_rata2_std.png'));
 
