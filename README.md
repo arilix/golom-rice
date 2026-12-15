@@ -14,7 +14,7 @@ Encoder dan decoder ditulis sendiri (tanpa codec jadi): prediktor (`none`, `left
 | `dataset/` | Tiga citra uji 128×128 (halus, sedang, berderau) |
 | `dataset_percobaan/` | Citra tiap percobaan Eksperimen E (seed 0–4, 15 citra) |
 | `hasil/` | Tabel CSV dan grafik hasil eksperimen |
-| `laporan/` | Laporan (DOCX dan PDF) dalam template konferensi IEEE |
+| `laporan/` | Laporan lengkap (9 halaman) dan paper ringkas (5 halaman), DOCX dan PDF, dalam template konferensi IEEE |
 
 ## Eksperimen
 
