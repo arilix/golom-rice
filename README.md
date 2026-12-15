@@ -49,6 +49,6 @@ MATLAB (R2019a atau lebih baru, tanpa toolbox tambahan): jalankan `tugas3_golomb
 
 ## Catatan
 
-- Versi MATLAB pernah dijalankan di MATLAB Online pada versi 20 percobaan: ukuran terkompresi seluruh 780 run identik dengan Python. Citra seed 0–4 adalah bagian dari 20 percobaan tersebut, tetapi skrip versi 5 percobaan belum dijalankan ulang di MATLAB.
+- Versi MATLAB pernah dijalankan di MATLAB Online: ukuran terkompresi pada citra seed 0–4 (195 run) identik dengan Python. Skrip versi 5 percobaan yang sekarang belum dijalankan ulang di MATLAB.
 - Dataset bersifat sintetis dan berukuran kecil, sehingga hasil pada citra alami dapat berbeda.
 - Waktu bergantung mesin dan Python murni, jadi hanya untuk perbandingan relatif.
